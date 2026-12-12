@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seguro de vida · INSUR-KOREX</title>
+<meta name="description" content="Protege tu futuro y el de tu familia. Seguro de vida desde 4,99 €/mes: calcula tu precio o pide un asesoramiento personalizado. Un mediador de seguros profesional te contacta por WhatsApp. Gratis y sin compromiso.">
+<meta name="theme-color" content="#0A0F24">
+<link rel="icon" href="assets/icono-ik.png">
+<style>
+:root{--navy:#0A0F24;--blue:#2F6BFF;--blue-d:#1F55E0;--bg:#F0F2F5;--line:#DADDE1;--txt:#1C1E21;--sub:#65676B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff}
+@media(min-width:520px){.wrap{margin:24px auto;min-height:auto;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.12)}}
+.bar{height:4px;background:#E4E6EB}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.cover{height:190px;position:relative;background:var(--navy) url(assets/banner.jpg) center 60%/cover no-repeat}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,36,.92) 0%,rgba(10,15,36,.65) 45%,rgba(10,15,36,.05) 100%)}
+.cover .txt{position:absolute;left:18px;top:22px;right:40%;color:#fff;z-index:1}
+.cover .brand{font-weight:800;letter-spacing:.4px;font-size:15px}.cover .brand b{color:#7FA6FF}
+.cover .claim{font-size:21px;font-weight:800;line-height:1.15;margin-top:10px}
+.cover .claim span{color:#7FA6FF}
+.cover .chip{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 9px}
+.avatar{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:var(--navy) url(assets/icono-ik.png) center/cover no-repeat;margin:-36px auto 0;position:relative;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.page{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+main{flex:1;padding:16px 20px 20px}
+.step{display:none;animation:in .25s ease}.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+h1{font-size:22px;line-height:1.25;text-align:center;margin:10px 0 8px}
+h2{font-size:19px;line-height:1.3;margin:6px 0 4px}
+.lead{color:var(--sub);text-align:center;font-size:15px;margin-bottom:14px}
+.hint{color:var(--sub);font-size:14px;margin-bottom:14px}
+.pills{list-style:none;border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin:0 0 6px}
+.pills li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:15px}
+.pills li+li{border-top:1px solid #EEF0F2}
+.pills svg{flex:0 0 20px;margin-top:1px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#B0B3B8}
+.opt .r{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid #B0B3B8;position:relative}
+.opt.sel{border-color:var(--blue);background:#F0F5FF}
+.opt.sel .r{border-color:var(--blue)}.opt.sel .r:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--blue)}
+.opt small{display:block;color:var(--sub);font-size:12.5px}
+.opt.big{padding:16px 14px}.opt.big b{display:block;font-size:16px}
+.tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--blue);background:#E7EEFF;border-radius:20px;padding:3px 8px;white-space:nowrap}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:12px 0 6px}
+.in{width:100%;border:1px solid var(--line);border-radius:8px;padding:13px 12px;font:inherit;font-size:16px;color:var(--txt);background:#fff;outline:none}
+.in:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.15)}
+.in.err{border-color:#E41E3F}
+.qrow{display:flex;align-items:center;gap:10px}.qrow .in{max-width:160px;font-size:20px;font-weight:700}.qunit{font-size:16px;color:var(--sub)}
+.qin[type=number]{-moz-appearance:textfield}.qin::-webkit-outer-spin-button,.qin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qerr{display:none;color:#E41E3F;font-size:13px;margin-top:8px}.qerr.on{display:block}
+.tel{display:flex;gap:8px}.tel select{flex:0 0 100px}
+.msg{color:#E41E3F;font-size:13px;margin-top:6px;display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--sub);margin:16px 0 4px;cursor:pointer}
+.chk input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 18px}
+a{color:var(--blue)}
+details.rgpd{margin-top:10px;font-size:12px;color:var(--sub);border:1px solid #E4E6EB;border-radius:8px;padding:8px 10px}
+details.rgpd summary{cursor:pointer;font-weight:600}
+details.rgpd table{margin-top:6px;border-collapse:collapse;width:100%}
+details.rgpd td{padding:4px 0;vertical-align:top}details.rgpd td:first-child{font-weight:600;padding-right:8px;white-space:nowrap}
+.foot{padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #E4E6EB;background:#fff;position:sticky;bottom:0;z-index:5}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:14px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--blue-d)}.btn[disabled]{opacity:.45;cursor:default}
+.btn.wa{background:#25D366}.btn.wa:hover{background:#1EBE5A}
+.btn.ghost{background:#E4E6EB;color:var(--txt)}.btn.ghost:hover{background:#D8DADF}
+.back{display:block;margin:10px auto 0;background:none;border:0;color:var(--sub);font:inherit;font-size:14px;cursor:pointer}
+.count{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.done{text-align:center;padding-top:6px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#E8F7EE;display:flex;align-items:center;justify-content:center;margin:8px auto 12px}
+.sum{border:1px solid var(--line);border-radius:10px;text-align:left;padding:6px 14px;margin:16px 0 4px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:8px 0}.sum div+div{border-top:1px solid #EEF0F2}.sum span{color:var(--sub)}.sum b{text-align:right}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* ===== Efecto al responder ===== */
+.opt.sel{animation:pop .42s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+.opt.sel .r:after{animation:dot .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes dot{from{transform:scale(0)}to{transform:scale(1)}}
+.opt.sel .r{background:var(--blue);border-color:var(--blue)}
+.opt.sel .r:after{background:#fff;inset:5px}
+.bar i{background:linear-gradient(90deg,#2F6BFF,#4FD1C5);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.bar i.glow{animation:glow .7s ease}
+@keyframes glow{0%{box-shadow:0 0 0 rgba(47,107,255,0)}40%{box-shadow:0 0 14px 3px rgba(47,107,255,.75)}100%{box-shadow:0 0 0 rgba(47,107,255,0)}}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:80;border-radius:2px;will-change:transform,opacity}
+.okchip{position:fixed;left:50%;top:84px;transform:translate(-50%,-8px);background:#16A34A;color:#fff;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(22,163,74,.35);opacity:0;pointer-events:none;z-index:81;transition:opacity .2s,transform .3s cubic-bezier(.3,1.7,.5,1)}
+.okchip.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.opt.sel,.opt.sel .r:after,.bar i.glow{animation:none}.fx{display:none}}
+
+.busy .spin{display:inline-block}
+.legal-foot{max-width:480px;margin:0 auto;padding:16px 20px 28px;text-align:center;font-size:11.5px;color:var(--sub)}
+.legal-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-bottom:8px}
+.legal-foot a,.legal-foot button{color:var(--sub);font:inherit;background:none;border:0;cursor:pointer;text-decoration:underline}
+/* Cookies */
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.ck.on{display:flex}
+.ck .box{max-width:480px;width:100%;background:#fff;border-radius:12px;box-shadow:0 -2px 24px rgba(0,0,0,.25);padding:16px;font-size:13.5px;color:var(--txt)}
+.ck p{margin-bottom:12px;color:var(--sub)}
+.ck .row{display:flex;gap:8px}.ck .row .btn{font-size:14px;padding:11px 8px}
+.ck .cfg{display:none;margin-bottom:12px}.ck .cfg.on{display:block}
+.ck .cat{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #EEF0F2}
+.ck .cat b{display:block;font-size:14px}.ck .cat small{color:var(--sub)}
+.sw{position:relative;flex:0 0 42px;height:24px}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#CED0D4;border-radius:24px;transition:.2s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--blue)}.sw input:checked+i:after{transform:translateX(18px)}
+.sw input:disabled+i{opacity:.55}
+
+/* ===== Letra grande y legible en móvil ===== */
+:root{--sub:#3E4249}
+html,body{font-size:18px}
+.cover .brand{font-size:17px}.cover .claim{font-size:24px}.cover .claim span{white-space:nowrap}.cover .chip{font-size:12.5px;padding:3px 10px}
+.page{font-size:15px}
+h1{font-size:30px;line-height:1.18;font-weight:800}
+h2{font-size:25px;line-height:1.22;font-weight:800;margin:8px 0 8px}
+.lead{font-size:18px;line-height:1.45}
+.hint{font-size:16.5px;line-height:1.4}
+.pills li{font-size:17.5px;line-height:1.4;padding:11px 0}
+.pills li svg{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.opt{font-size:19px;font-weight:600;padding:17px 16px;border-radius:12px}
+.opt .r{flex:0 0 24px;height:24px}
+.opt small{font-size:15px;font-weight:400;margin-top:2px}
+.opt.big b{font-size:19px}
+.tag{font-size:12.5px}
+.count{font-size:14px}
+label.f{font-size:15.5px}
+.in{font-size:19px;padding:15px 14px}
+.qrow .in{font-size:26px;max-width:170px}.qunit{font-size:20px}
+.qerr,.msg{font-size:15px}
+.chk{font-size:15px;line-height:1.4}
+.chk input{width:22px;height:22px;flex:0 0 22px}
+details.rgpd{font-size:14px}
+.btn{font-size:19px;padding:17px;border-radius:10px}
+.back{font-size:16px}
+.sum{font-size:16px}
+.okchip{font-size:16px;top:auto;bottom:118px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="cover" role="img" aria-label="Familia paseando junto al mar">
+    <div class="txt">
+      <div class="brand">INSUR-<b>KOREX</b></div>
+      <div class="claim">Seguro de vida <span>desde 4,99 €/mes</span></div>
+      <div class="chip">Fallecimiento · Invalidez</div>
+    </div>
+  </div>
+  <div class="avatar"></div>
+  <div class="page">INSUR-KOREX · Mediadores de seguros profesionales</div>
+
+  <main>
+    <!-- 0 · Intro -->
+    <section class="step on" data-step="0">
+      <h1>Protege tu futuro y el de tu familia</h1>
+      <p class="lead">Seguro de vida <b>desde 4,99 €/mes</b> con tu mediador de seguros profesional INSUR-KOREX. Gratis y sin compromiso.</p>
+      <ul class="pills">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span><b>Fallecimiento</b> por causa natural o accidente: tu familia recibe el capital que elijas.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span><b>Invalidez permanente:</b> si no puedes volver a trabajar, el dinero lo cobras tú.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span>Hipoteca, estudios y <b>calidad de vida</b> cubiertos pase lo que pase.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span><b>Mismo capital, menos precio</b> que en otras compañías.</span></li>
+      </ul>
+    </section>
+
+    <!-- 1 · Capital -->
+    <section class="step" data-step="1" data-q="¿Qué capital quieres asegurar?" data-k="Capital">
+      <div class="count">Pregunta 1 de 4</div>
+      <h2>¿Qué capital quieres asegurar?</h2>
+      <p class="hint">Es el dinero que recibiría tu familia. Lo puedes cambiar después.</p>
+      <div class="opts">
+        <button class="opt" data-v="25.000 €"><span class="r"></span>25.000 €</button>
+        <button class="opt" data-v="50.000 €"><span class="r"></span>50.000 €</button>
+        <button class="opt" data-v="75.000 €"><span class="r"></span>75.000 €</button>
+        <button class="opt" data-v="100.000 €"><span class="r"></span>100.000 €<span class="tag">El más elegido</span></button>
+        <button class="opt" data-v="150.000 €"><span class="r"></span>150.000 €</button>
+        <button class="opt" data-v="200.000 €"><span class="r"></span>200.000 €</button>
+        <button class="opt" data-v="Más de 250.000 €"><span class="r"></span>+250.000 €</button>
+      </div>
+    </section>
+
+    <!-- 2 · Edad (número) -->
+    <section class="step" data-step="2" data-q="¿Qué edad tienes?" data-k="Edad">
+      <div class="count">Pregunta 2 de 4</div>
+      <h2>¿Qué edad tienes?</h2>
+      <p class="hint">El precio depende sobre todo de la edad.</p>
+      <div class="qrow"><input class="in qin" id="qEdad" type="number" inputmode="numeric" min="18" max="75" placeholder="Ej.: 38" aria-label="Edad"><span class="qunit">años</span></div>
+      <p class="qerr">Indica una edad entre 18 y 75 años.</p>
+    </section>
+
+    <!-- 3 · Profesión -->
+    <section class="step" data-step="3" data-q="Indica tu profesión" data-k="Profesión">
+      <div class="count">Pregunta 3 de 4</div>
+      <h2>Indica tu profesión</h2>
+      <p class="hint">Algunas profesiones cambian el precio.</p>
+      <input class="in qin" id="qProf" autocomplete="organization-title" maxlength="60" placeholder="Ej.: administrativo, autónomo, conductor…" aria-label="Profesión">
+      <p class="qerr">Escribe tu profesión.</p>
+    </section>
+
+    <!-- 4 · Precio o asesoramiento (última pregunta) -->
+    <section class="step" data-step="4" data-q="¿Quieres que te digamos el precio o prefieres un asesoramiento personalizado?" data-k="Prefiere">
+      <div class="count">Pregunta 4 de 4</div>
+      <h2>¿Quieres que te digamos el precio o prefieres un asesoramiento personalizado?</h2>
+      <p class="hint">Elijas lo que elijas, te atiende un mediador de seguros profesional por WhatsApp.</p>
+      <div class="opts">
+        <button class="opt big" data-v="Quiero saber el precio"><span class="r"></span><span><b>Quiero saber el precio</b><small>Te enviamos tu precio por WhatsApp</small></span></button>
+        <button class="opt big" data-v="Quiero el mejor asesoramiento"><span class="r"></span><span><b>Quiero el mejor asesoramiento</b><small>Un mediador revisa tu caso contigo</small></span></button>
+      </div>
+    </section>
+
+    <!-- 5 · Contacto -->
+    <section class="step" data-step="5">
+      <h2 id="cTitle">¡Ya tenemos tu precio!</h2>
+      <p class="hint" id="cHint">Por favor, déjanos tus datos a continuación para que nos podamos poner en contacto contigo gratis y sin compromiso, y te informaremos del precio y de todos los detalles:</p>
+      <form id="frm" novalidate>
+        <label class="f" for="nombre">Nombre y apellidos</label>
+        <input class="in" id="nombre" name="nombre" autocomplete="name" placeholder="Nombre y apellidos" required>
+        <label class="f" for="tel">Teléfono (WhatsApp)</label>
+        <div class="tel">
+          <select class="in" id="pref" aria-label="Prefijo">
+            <option value="34" selected>🇪🇸 +34</option><option value="351">🇵🇹 +351</option><option value="33">🇫🇷 +33</option><option value="376">🇦🇩 +376</option><option value="">Otro</option>
+          </select>
+          <input class="in" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="612 345 678" required>
+        </div>
+        <label class="f" for="email">Correo electrónico</label>
+        <input class="in" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <label class="chk"><input type="checkbox" id="priv"> <span>He leído y acepto la <a href="https://segurosinsur.metodokorex.com/politica-privacidad/index.html" target="_blank" rel="noopener">Política de Privacidad y Cookies</a>. Tus datos se tratan para enviarte la información que solicitas y contactarte al respecto.</span></label>
+        <label class="chk"><input type="checkbox" id="promo"> <span>Acepto el envío de información comercial y promociones (opcional).</span></label>
+        <div class="msg" id="err">Revisa los datos marcados en rojo.</div>
+        <details class="rgpd">
+          <summary>Información básica sobre protección de datos</summary>
+          <table>
+            <tr><td>Responsable</td><td>El mediador de seguros independiente que atiende tu solicitud.</td></tr>
+            <tr><td>Finalidad</td><td>Enviarte tu precio o asesoramiento y contactarte por WhatsApp, teléfono o correo.</td></tr>
+            <tr><td>Legitimación</td><td>Tu consentimiento (art. 6.1.a RGPD).</td></tr>
+            <tr><td>Destinatarios</td><td>KOREX PROJECT LLC como proveedor tecnológico (encargado del tratamiento). Servidores en EE. UU.</td></tr>
+            <tr><td>Derechos</td><td>Acceso, rectificación, supresión, oposición, limitación y portabilidad.</td></tr>
+            <tr><td>Más info</td><td><a href="https://segurosinsur.metodokorex.com/politica-privacidad/index.html" target="_blank" rel="noopener">Política de Privacidad</a></td></tr>
+          </table>
+        </details>
+      </form>
+    </section>
+
+    <!-- 6 · Gracias -->
+    <section class="step done" data-step="6">
+      <div class="ok"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6"><path d="M5 12l5 5L19 7"/></svg></div>
+      <h1 id="thx">¡Solicitud recibida!</h1>
+      <p class="lead" id="thxTxt">Último paso: pulsa el botón y envía el mensaje por WhatsApp. Así el mediador ya tiene tus respuestas.</p>
+      <div class="sum" id="sum"></div>
+    </section>
+  </main>
+
+  <div class="foot">
+    <button class="btn" id="next">Calcular el precio</button>
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span id="waTxt">Enviar por WhatsApp</span></a>
+    <button class="back" id="back" style="display:none">Atrás</button>
+  </div>
+</div>
+
+<footer class="legal-foot">
+  <nav>
+    <a href="https://segurosinsur.metodokorex.com/aviso-legal/index.html" target="_blank" rel="noopener">Aviso Legal</a>
+    <a href="https://segurosinsur.metodokorex.com/politica-privacidad/index.html" target="_blank" rel="noopener">Política de Privacidad</a>
+    <a href="https://segurosinsur.metodokorex.com/politica-privacidad/index.html" target="_blank" rel="noopener">Política de Cookies</a>
+    <button type="button" id="ckManage">Gestionar cookies</button>
+  </nav>
+  <p>Este sitio no forma parte del sitio web de Facebook ni de Meta Platforms, Inc. Facebook no respalda este sitio de ningún modo. FACEBOOK y META son marcas de Meta Platforms, Inc.</p>
+  <p style="margin-top:6px">© 2026 INSUR-KOREX. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Aviso de cookies -->
+<div class="ck" id="ck" role="dialog" aria-label="Preferencias de cookies">
+  <div class="box">
+    <p>Usamos cookies propias y de terceros para el funcionamiento del sitio, analizar su uso y mostrar publicidad personalizada (incluido el Meta Pixel). Puedes aceptarlas todas, rechazarlas o configurar tus preferencias. Más información en nuestra <a href="https://segurosinsur.metodokorex.com/politica-privacidad/index.html" target="_blank" rel="noopener">Política de Privacidad y Cookies</a>.</p>
+    <div class="cfg" id="ckCfg">
+      <div class="cat"><span><b>Necesarias</b><small>Sesión, seguridad y envío del formulario.</small></span><label class="sw"><input type="checkbox" checked disabled><i></i></label></div>
+      <div class="cat"><span><b>Analíticas</b><small>Medición de uso del sitio.</small></span><label class="sw"><input type="checkbox" id="ckAn"><i></i></label></div>
+      <div class="cat"><span><b>Publicidad</b><small>Meta Pixel y medición de campañas.</small></span><label class="sw"><input type="checkbox" id="ckAd"><i></i></label></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="ckNo">Rechazar</button>
+      <button class="btn ghost" id="ckSet">Configurar</button>
+      <button class="btn" id="ckYes">Aceptar todas</button>
+    </div>
+  </div>
+</div>
+
+<script>window.KX_FORCE_TEST=true;</script>
+<script>
+/* ===== Configuración (CRM Método Korex · funnel INSUR - SEGUROS DE VIDA V2) ===== */
+var CFG = {
+  api: 'https://lab-api.metodokorex.com/api/v1',
+  funnelId: 55,
+  brand: 'INSUR-KOREX',
+  nameForm: 'Formulario seguro de vida (estilo Meta)',
+  pixel: '1046751774876754',
+  fallbackWa: '34619226601',      // WhatsApp de Rafael si no hay ref ni colaborador asignado
+  fallbackUserName: 'Rafael Bonilla'
+};
+var sp = new URLSearchParams(location.search);
+var TEST = sp.get('test') === '1' || window.KX_FORCE_TEST === true;   // ?test=1 → no registra en el CRM ni dispara el píxel
+var st = { step: 0, ans: {}, coll: { wa: '', name: '', userId: sp.get('user_id') || '', pipelineId: sp.get('pipeline_id') || '', metricId: sp.get('metric_id') || '' } };
+var steps = [].slice.call(document.querySelectorAll('main .step'));
+var QSTEPS = [1, 2, 3, 4], CONTACT = 5, DONE = 6;
+var $ = function (id) { return document.getElementById(id); };
+var t0 = Date.now();
+var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ===== Cookies + píxel (el píxel solo carga con consentimiento de publicidad) ===== */
+function loadPixel() {
+  if (!CFG.pixel || TEST || window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CFG.pixel); fbq('track', 'PageView');
+}
+function consent() { try { return JSON.parse(LS.get('kx_cookie_consent') || 'null'); } catch (e) { return null; } }
+function saveConsent(an, ad) {
+  LS.set('kx_cookie_consent', JSON.stringify({ necesarias: true, analiticas: !!an, publicidad: !!ad, fecha: new Date().toISOString() }));
+  $('ck').classList.remove('on');
+  if (ad) loadPixel();
+}
+(function () {
+  var c = consent();
+  if (c) { if (c.publicidad) loadPixel(); } else $('ck').classList.add('on');
+  $('ckYes').onclick = function () { saveConsent(true, true); };
+  $('ckNo').onclick = function () { saveConsent(false, false); };
+  $('ckSet').onclick = function () {
+    var cfg = $('ckCfg');
+    if (cfg.classList.contains('on')) return saveConsent($('ckAn').checked, $('ckAd').checked);
+    cfg.classList.add('on'); this.textContent = 'Guardar'; this.className = 'btn';
+  };
+  $('ckManage').onclick = function () {
+    var c = consent() || {}; $('ckAn').checked = !!c.analiticas; $('ckAd').checked = !!c.publicidad;
+    $('ckCfg').classList.add('on'); $('ckSet').textContent = 'Guardar'; $('ckSet').className = 'btn'; $('ck').classList.add('on');
+  };
+})();
+function fb(ev) { try { if (window.fbq) fbq('track', ev); } catch (e) {} }
+
+/* ===== Colaborador del ?ref= (mismo mecanismo que las landings del CRM) ===== */
+var ref = sp.get('ref');
+if (ref && ref !== 'mockup') {
+  fetch(CFG.api + '/short-urls/by-id/' + encodeURIComponent(ref) + '/resolve', { headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (res) {
+      var d = res && res.data; if (!d) return;
+      var p = {}; try { new URL(d.originalUrl).searchParams.forEach(function (v, k) { if (!p[k]) p[k] = v; }); } catch (e) {}
+      st.coll.wa = d.whatsapp || p.whatsapp || st.coll.wa;
+      st.coll.name = d.userName || p.user_name || st.coll.name;
+      st.coll.userId = d.userId || p.user_id || st.coll.userId;
+      st.coll.pipelineId = d.pipelineId || p.pipeline_id || st.coll.pipelineId;
+      st.coll.metricId = d.metricId || p.metric_id || st.coll.metricId;
+    }).catch(function () {});
+}
+
+/* ===== Navegación ===== */
+function wantsAdvice() { return st.ans[4] === 'Quiero el mejor asesoramiento'; }
+function show(n) {
+  st.step = n;
+  steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.step === n); });
+  $('prog').style.width = Math.round(n / DONE * 100) + '%';
+  var next = $('next');
+  next.style.display = n === DONE ? 'none' : 'flex';
+  $('wa').style.display = n === DONE ? 'flex' : 'none';
+  $('back').style.display = (n > 0 && n < DONE) ? 'block' : 'none';
+  next.innerHTML = n === 0 ? 'Calcular el precio' : n === CONTACT ? '<span class="spin"></span>Solicitar precio' : 'Continuar';
+  var qi = steps[n].querySelector('.qin');
+  next.disabled = QSTEPS.indexOf(n) > -1 && !(qi ? qOk(n) : st.ans[n]);
+  window.scrollTo(0, 0);
+  if (qi) setTimeout(function () { qi.focus(); }, 250);
+}
+
+/* ===== Efecto al responder: chispas, confeti, vibración ===== */
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FXC = ['#2F6BFF', '#4FD1C5', '#16A34A', '#FFC83D', '#FF6B8B'];
+function burst(x, y, n, spread, conf) {
+  if (RM) return;
+  for (var i = 0; i < n; i++) {
+    var d = document.createElement('i'); d.className = 'fx';
+    var sz = conf ? 6 + Math.random() * 6 : 4 + Math.random() * 5;
+    d.style.width = sz + 'px'; d.style.height = (conf ? sz * 1.6 : sz) + 'px';
+    d.style.background = FXC[i % FXC.length]; if (!conf) d.style.borderRadius = '50%';
+    document.body.appendChild(d);
+    var a = conf ? (-Math.PI / 2 + (Math.random() - .5) * 2.2) : Math.random() * Math.PI * 2;
+    var v = spread * (.55 + Math.random() * .6);
+    var dx = Math.cos(a) * v, dy = Math.sin(a) * v + (conf ? 0 : -10), g = conf ? 520 : 120, r = (Math.random() - .5) * 720;
+    d.animate([
+      { transform: 'translate(' + x + 'px,' + y + 'px) rotate(0)', opacity: 1 },
+      { transform: 'translate(' + (x + dx) + 'px,' + (y + dy + g) + 'px) rotate(' + r + 'deg)', opacity: 0 }
+    ], { duration: conf ? 1300 + Math.random() * 500 : 620 + Math.random() * 200, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = (function (el) { return function () { el.remove(); }; })(d);
+  }
+}
+function confetti() { burst(innerWidth * .25, innerHeight * .45, 40, 420, true); burst(innerWidth * .75, innerHeight * .45, 40, 420, true); buzz([12, 40, 18]); }
+function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+var CHEERS = ['¡Perfecto!', '¡Genial!', '¡Muy bien!', '¡Último paso!'];
+function cheer(n) {
+  var c = $('okchip'); if (!c) { c = document.createElement('div'); c.id = 'okchip'; c.className = 'okchip'; document.body.appendChild(c); }
+  var i = QSTEPS.indexOf(n); c.textContent = '✓ ' + (i === QSTEPS.length - 2 ? CHEERS[3] : CHEERS[i % 3]);
+  c.classList.add('on'); clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('on'); }, 900);
+}
+function answered(el) {
+  var r = el.getBoundingClientRect();
+  burst(r.left + 30, r.top + r.height / 2, 16, 70, false);
+  buzz(12);
+  var pb = $('prog'); pb.classList.remove('glow'); void pb.offsetWidth; pb.classList.add('glow');
+  if (QSTEPS.indexOf(st.step) < QSTEPS.length - 1) cheer(st.step);
+}
+document.querySelectorAll('.opts').forEach(function (box) {
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt'); if (!b) return;
+    box.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('sel'); });
+    b.classList.add('sel');
+    st.ans[st.step] = b.dataset.v;
+    $('next').disabled = false;
+    answered(b);
+    setTimeout(go, 480);   // avanza solo, como un formulario instantáneo
+  });
+});
+/* Preguntas abiertas (edad, profesión) */
+function qOk(n) {
+  var v = (steps[n].querySelector('.qin').value || '').trim();
+  if (n === 2) { var e = parseInt(v, 10); return /^\d{1,2}$/.test(v) && e >= 18 && e <= 75; }
+  return v.length >= 2;
+}
+document.querySelectorAll('.qin').forEach(function (inp) {
+  inp.addEventListener('input', function () {
+    var n = st.step, ok = qOk(n);
+    st.ans[n] = ok ? (n === 2 ? parseInt(inp.value, 10) + ' años' : inp.value.trim()) : '';
+    $('next').disabled = !ok; inp.classList.remove('err'); steps[n].querySelector('.qerr').classList.remove('on');
+  });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+});
+function go() {
+  var n = st.step;
+  if (n === 0) fb('ViewContent');
+  var qi = steps[n].querySelector('.qin');
+  if (qi && !qOk(n)) { qi.classList.add('err'); steps[n].querySelector('.qerr').classList.add('on'); return; }
+  if (QSTEPS.indexOf(n) > -1 && !st.ans[n]) return;
+  if (n === CONTACT) return submit();
+  if (qi) { answered(qi); }
+  show(n + 1);
+  if (n + 1 === CONTACT) setTimeout(confetti, 150);
+}
+$('next').addEventListener('click', go);
+$('back').addEventListener('click', function () { if (st.step > 0) show(st.step - 1); });
+
+/* ===== Validación ===== */
+function phoneDigits() {
+  var raw = $('tel').value.replace(/\D/g, ''), pref = $('pref').value;
+  if (!pref) return raw;
+  if (raw.indexOf(pref) === 0 && raw.length > 9) raw = raw.slice(pref.length);
+  return pref + raw;
+}
+function valid() {
+  var ok = true;
+  var mark = function (id, good) { $(id).classList.toggle('err', !good); if (!good) ok = false; };
+  mark('nombre', $('nombre').value.trim().length >= 3);
+  var local = $('tel').value.replace(/\D/g, '');
+  mark('tel', $('pref').value === '34' ? /^[6789]\d{8}$/.test(local.replace(/^34/, '')) : local.length >= 8);
+  mark('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()));
+  var priv = $('priv').checked; if (!priv) ok = false;
+  $('priv').parentNode.style.color = priv ? '' : '#E41E3F';
+  $('err').style.display = ok ? 'none' : 'block';
+  return ok;
+}
+
+/* ===== Envío al CRM + WhatsApp ===== */
+function answers() {
+  var o = {};
+  QSTEPS.forEach(function (n) { o[steps[n].dataset.q] = st.ans[n] || ''; });
+  o['Acepta información comercial'] = $('promo').checked ? 'Sí' : 'No';
+  return o;
+}
+function short() { var o = []; QSTEPS.forEach(function (n) { o.push([steps[n].dataset.k, st.ans[n] || '']); }); return o; }
+function waText(name) {
+  var lines = ['Hola, soy ' + name + '. ' + (wantsAdvice() ? 'Quiero el mejor asesoramiento para mi seguro de vida.' : 'Quiero saber el precio de mi seguro de vida.')];
+  short().forEach(function (r) { if (r[0] !== 'Prefiere') lines.push('• ' + r[0] + ': ' + r[1]); });
+  return lines.join('\n');
+}
+function finish(name) {
+  var num = (st.coll.wa || CFG.fallbackWa).replace(/\D/g, '');
+  $('wa').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(waText(name));
+  $('waTxt').textContent = wantsAdvice() ? 'Hablar con mi mediador' : 'Recibir mi precio por WhatsApp';
+  $('thx').textContent = '¡Listo, ' + name.split(' ')[0] + '!';
+  var h = '';
+  short().forEach(function (r) { h += '<div><span>' + r[0] + '</span><b>' + r[1].replace(/</g, '&lt;') + '</b></div>'; });
+  $('sum').innerHTML = h;
+  show(DONE);
+  setTimeout(confetti, 150);
+}
+$('wa').addEventListener('click', function () {
+  fb('Contact');
+  var lid = LS.get('kx_lead_id');
+  if (lid && !TEST) fetch(CFG.api + '/tracking/lead/' + lid + '/whatsapp-sent', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ whatsappSent: true, whatsapp_sent: true }), keepalive: true }).catch(function () {});
+});
+
+function submit() {
+  if (!valid()) return;
+  var btn = $('next'); if (btn.disabled) return;
+  btn.disabled = true; btn.classList.add('busy');
+  var name = $('nombre').value.trim(), email = $('email').value.trim(), phone = '+' + phoneDigits();
+  var ans = answers();
+  var ads = !!(sp.get('fbclid') || sp.get('utm_id') || sp.get('campaign_id'));
+  var p = {
+    userName: st.coll.name || sp.get('user_name') || CFG.fallbackUserName,
+    userEmail: sp.get('user_email') || 'unknown@example.com',
+    entryDate: new Date().toISOString(),
+    leadName: name, leadEmail: email, leadPhone: phone,
+    msgForm: JSON.stringify(Object.assign({ mensaje: waText(name), nombre: name, email: email, telefono: phone }, ans)),
+    nameForm: CFG.nameForm,
+    accessUrl: location.href,
+    utmSource: sp.get('utm_source'), utmMedium: sp.get('utm_medium'), utmCampaign: sp.get('utm_campaign'),
+    ref: ref || '',
+    dwellTime: Math.round((Date.now() - t0) / 1000),
+    videoTimeWatched: 0, videoCompleted: false, video_completed: false,
+    additionalFields: Object.assign({ platform: CFG.brand, leadType: ads ? 'advertising' : 'organic', quizAnswers: ans }, ans)
+  };
+  var fId = Number(sp.get('funnel_id') || CFG.funnelId);
+  var mId = st.coll.metricId ? Number(st.coll.metricId) : null;
+  var pId = st.coll.pipelineId ? Number(st.coll.pipelineId) : null;
+  if (ads) {
+    p.funnelId = fId; p.metricId = mId; p.pipelineId = pId;
+    if (sp.get('grupo_id')) p.grupo_id = Number(sp.get('grupo_id'));
+    p.platform = 'facebook'; p.leadCampaign = 'advertising'; p.questions = ans;
+    if (st.coll.userId) p.userId = Number(st.coll.userId);
+    if (sp.get('campaign_id') || sp.get('utm_id')) p.idCampana = sp.get('campaign_id') || sp.get('utm_id');
+    if (sp.get('fbclid')) p.fbclid = sp.get('fbclid');
+    if (sp.get('utm_content')) p.utmContent = sp.get('utm_content');
+  } else {
+    p.funnelId = p.funnel_id = fId; p.metricId = p.metric_id = mId; p.pipelineId = p.pipeline_id = pId;
+    p.platform = CFG.brand; p.leadType = 'organic'; p.leadCampaign = 'Funnel Organico';
+    if (st.coll.userId) { p.referringUserId = st.coll.userId; p.referring_user_id = st.coll.userId; }
+  }
+  fb('Lead');
+  if (TEST) { console.log('Modo prueba: no se envía al CRM', p); return finish(name); }
+  fetch(CFG.api + (ads ? '/tracking/create-with-lead-and-distribution' : '/tracking/create-organic-lead'), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p), keepalive: true
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (res) {
+    if (res) {
+      var d = res.data || {};
+      var lid = res.leadId || d.leadId; if (lid) LS.set('kx_lead_id', String(lid));
+      var a = res.colaboradorAsignado || d.colaboradorAsignado;     // reparto entre mediadores (tráfico de anuncios)
+      if (a && a.telefono) { st.coll.wa = a.telefono; st.coll.name = a.nombre || st.coll.name; }
+    }
+  }).catch(function () {}).then(function () { finish(name); });
+}
+show(0);
+</script>
+</body>
+</html>
