@@ -106,6 +106,14 @@ details.rgpd td{padding:4px 0;vertical-align:top}details.rgpd td:first-child{fon
 .sw input:checked+i{background:var(--blue)}.sw input:checked+i:after{transform:translateX(18px)}
 .sw input:disabled+i{opacity:.55}
 
+
+/* Portada: beneficios en grilla 2×2 */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.feat>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;box-shadow:0 2px 10px rgba(10,15,36,.05)}
+.feat .fi{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2F6BFF,#1E4FD8);margin-bottom:10px}
+.feat .fi svg{width:24px;height:24px}
+.feat b{display:block;font-size:18px;line-height:1.2;color:var(--txt)}
+.feat small{display:block;font-size:15px;line-height:1.3;color:var(--sub);margin-top:4px}
 /* ===== Letra grande y legible en móvil ===== */
 :root{--sub:#3E4249}
 html,body{font-size:18px}
@@ -153,13 +161,12 @@ details.rgpd{font-size:14px}
     <!-- 0 · Intro -->
     <section class="step on" data-step="0">
       <h1>Protege tu futuro y el de tu familia</h1>
-      <p class="lead">Seguro de vida <b>desde 4,99 €/mes</b> con tu mediador de seguros profesional INSUR-KOREX. Gratis y sin compromiso.</p>
-      <ul class="pills">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span><b>Fallecimiento</b> por causa natural o accidente: tu familia recibe el capital que elijas.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span><b>Invalidez permanente:</b> si no puedes volver a trabajar, el dinero lo cobras tú.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span>Hipoteca, estudios y <b>calidad de vida</b> cubiertos pase lo que pase.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4"><path d="M5 12l5 5L19 7"/></svg><span><b>Mismo capital, menos precio</b> que en otras compañías.</span></li>
-      </ul>
+      <div class="feat">
+        <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><b>Fallecimiento</b><small>Por causa natural o accidente</small></div>
+        <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Invalidez</b><small>Si no puedes trabajar, cobras tú</small></div>
+        <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><b>Hipoteca y estudios</b><small>Tu calidad de vida, cubierta</small></div>
+        <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-8-8 8-8h6a2 2 0 0 1 2 2z"/><circle cx="15.5" cy="8.5" r="1.3" fill="#fff"/></svg></span><b>Menos precio</b><small>Mismo capital que en otras compañías</small></div>
+      </div>
     </section>
 
     <!-- 1 · Capital -->
